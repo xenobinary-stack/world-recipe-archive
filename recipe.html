@@ -6,6 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">Recipe Details - My World Recipe Archive</title>
     <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        .ingredients-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ingredients-heading-row h2 {
+            margin: 0;
+        }
+
+        .ingredient-scale-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ingredient-scale-control label {
+            font-weight: 600;
+        }
+
+        .ingredient-scale-control select {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+            background: white;
+            cursor: pointer;
+        }
+    </style>
+
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 
@@ -61,7 +94,20 @@
 
         <!-- Ingredients Section -->
         <section class="ingredients-section">
-            <h2 id="ingredientsHeading">Ingredients</h2>
+            <div class="ingredients-heading-row">
+                <h2 id="ingredientsHeading">Ingredients</h2>
+                <div class="ingredient-scale-control">
+                    <label for="ingredientScale" id="scaleLabel">Scale:</label>
+                    <select id="ingredientScale" onchange="changeRecipeScale(this.value)">
+                        <option value="0.5">0.5×</option>
+                        <option value="1" selected>1×</option>
+                        <option value="1.5">1.5×</option>
+                        <option value="2">2×</option>
+                        <option value="2.5">2.5×</option>
+                        <option value="3">3×</option>
+                    </select>
+                </div>
+            </div>
             <ul id="ingredientsList">
                 <li>Loading ingredients...</li>
             </ul>
